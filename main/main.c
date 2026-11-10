@@ -71,6 +71,8 @@ void app_main(void){
   };
 
 
+  init_gpio_pins();
+
   gpio_set_level(PIN_LED_GEN, 1);
   gpio_set_level(PIN_LED_ERROR, 1);
   ESP_ERROR_CHECK(temperature_sensor_install(&temp_sensor_config, &temp_handle));
@@ -96,7 +98,7 @@ void app_main(void){
   //the pump can't be active but it may have been stored that way if pump lost power while pumping
   sched.last_dose = 0; //so the schedule starts executing from now. Time independant as we might not have a a good time source on each boot
 
-  init_gpio_pins();
+
   ble_init(&ctx);
   //set default pin outputs
   gpio_set_level(PIN_DIR, (ctx.hardware_states & PC_STEP_DIRECTION)>>PC_STEP_DIRECTION_PIN);

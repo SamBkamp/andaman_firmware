@@ -12,9 +12,10 @@
 static bool pump_alarm(gptimer_handle_t timer, const gptimer_alarm_event_data_t *edata, void *ctx){
   program_context *p_ctx = (program_context *)ctx;
   BaseType_t woken = pdFALSE;
+  //invert state so we get a full square wave every 2 ticks
   p_ctx->pump_step_data->state^=1;
   gpio_set_level(PIN_STEP, p_ctx->pump_step_data->state);
-  p_ctx->pump_step_data->steps_achieved+=p_ctx->pump_step_data->state;
+  p_ctx->pump_step_data->steps_achieved+=p_ctx->pump_step_data->state; //only incr on rising edge
 
   /* ESP_DRAM_LOGI("erm", */
   /*               ); */
@@ -31,6 +32,7 @@ static bool pump_alarm(gptimer_handle_t timer, const gptimer_alarm_event_data_t 
   case 0:
     ESP_LOGW("ADN_PUMP", "PUMP DRIVER FAULT");
     gptimer_stop(timer);
+    gpio_set_level(PIN_LED_ERROR, gpio_get_level(PIN_FAULTB)^1);
     vTaskNotifyGiveFromISR(p_ctx->pump_step_data->callback_task, &woken);
     break;
   default:
