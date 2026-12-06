@@ -37,6 +37,9 @@ static const char *error_activelow[] = {"ERROR", "OK"};
 
 //https://github.com/espressif/esp-idf/blob/08e0d30a/components/esp_driver_gpio/include/driver/gpio.h
 void app_main(void){
+  version SOFTWARE_VERSION = {.v = {1,3,3}};
+  version BOARD_VERSION = {.v = {0,1,2}};
+  version BATCH_NUMBER = {.v = {0,0,1}};
   temperature_sensor_handle_t temp_handle = NULL;
   float temp;
   doser_schedule sched = {
@@ -57,7 +60,10 @@ void app_main(void){
     .schedule = &sched,
     .pump_step_data = &pump_step_data,
     .BLE_device_name = "ADN-Doser",
-    .total_amount_dosed = 0
+    .total_amount_dosed = 0,
+    .software_ver = &SOFTWARE_VERSION,
+    .board_ver = &BOARD_VERSION,
+    .batch_num = &BATCH_NUMBER
   };
   temperature_sensor_config_t temp_sensor_config = {
     .range_min = 20,

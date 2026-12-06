@@ -37,6 +37,11 @@ typedef enum {
   INTERVAL,TIME,CONTINUOUS
 } pump_mode_t;
 
+typedef struct{
+  uint8_t v[3];
+}version;
+
+
 typedef struct {
   uint32_t total_steps;
   uint32_t steps_achieved;
@@ -89,6 +94,9 @@ typedef struct{
   char BLE_device_name[BLE_MAX_DEVNAME_LEN];
   double total_amount_dosed;
   char tz[7];
+  version *software_ver;
+  version *board_ver;
+  version *batch_num;
 }program_context;
 
 uint8_t wake_driver();

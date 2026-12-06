@@ -28,10 +28,6 @@
 #define BLE_DEV_NAME "ADN-DOSER"
 #define BLE_ADV_INTVL 0.625
 
-static const version SOFTWARE_VERSION = {.v = {1,3,3}};
-static const version BOARD_VERSION = {.v = {0,1,2}};
-static const version BATCH_NUMBER = {.v = {0,0,1}};
-
 
 int continuous_pumping_handler(program_context *p_ctx, char *data){
   return 0; //EARLY RETURN, THIS FUNCTIONALITY IS TEMPORARILY REMOVED
@@ -193,20 +189,22 @@ int read_schedule(struct ble_gatt_access_ctxt *ctx, void* args){
 
 int device_information(uint16_t conn_handle, uint16_t attr_handle, struct ble_gatt_access_ctxt *ctx, void* args){
 
+  program_context *p_ctx = (program_context *)args;
+
   switch (ctx->op) {
 
     //SOFTWARE AND BOARD VERSION
   case BLE_GATT_ACCESS_OP_READ_CHR:
     char data[32];
-    data[0] = SOFTWARE_VERSION.v[0];
-    data[1] = SOFTWARE_VERSION.v[1];
-    data[2] = SOFTWARE_VERSION.v[2];
-    data[3] = BOARD_VERSION.v[0];
-    data[4] = BOARD_VERSION.v[1];
-    data[5] = BOARD_VERSION.v[2];
-    data[6] = BATCH_NUMBER.v[0];
-    data[7] = BATCH_NUMBER.v[1];
-    data[8] = BATCH_NUMBER.v[2];
+    data[0] = p_ctx->software_ver->v[0];
+    data[1] = p_ctx->software_ver->v[1];
+    data[2] = p_ctx->software_ver->v[2];
+    data[3] = p_ctx->board_ver->v[0];
+    data[4] = p_ctx->board_ver->v[1];
+    data[5] = p_ctx->board_ver->v[2];
+    data[6] = p_ctx->batch_num->v[0];
+    data[7] = p_ctx->batch_num->v[1];
+    data[8] = p_ctx->batch_num->v[2];
 
     return os_mbuf_append(ctx->om, data, sizeof(version)*3) == 0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
     break;
