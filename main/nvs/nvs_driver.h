@@ -16,4 +16,6 @@ esp_err_t load_systime(void *ignore);
 esp_err_t store_systime(void *ignore);
 esp_err_t load_tz(void *tz_string);
 esp_err_t store_tz(void *tz_string);
+esp_err_t load_versions(void *p_ctx);
+esp_err_t store_versions(void *p_ctx);
 #endif

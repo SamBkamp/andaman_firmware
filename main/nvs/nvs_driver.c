@@ -14,6 +14,10 @@
 #define NVS_KEY_TOTAL_DOSED "total_dosed"
 #define NVS_KEY_SYSTIME "sys_time"
 #define NVS_KEY_TZ "time_zone"
+#define NVS_KEY_SW_VER "sw_ver"
+#define NVS_KEY_BOARD_VER "brd_ver"
+#define NVS_KEY_BATCH_VER "batch_ver"
+
 
 esp_err_t store_sched(void *schedule){
   doser_schedule *sched = (doser_schedule *)schedule;
@@ -239,6 +243,61 @@ esp_err_t store_device_name(void *name){
   return err;
 }
 
+
+//#define NVS_KEY_SW_VER "sw_ver"
+//#define NVS_KEY_BOARD_VER "brd_ver"
+//#define NVS_KEY_BATCH_VER "batch_ver"
+
+esp_err_t load_versions(void *p_ctx){
+  program_context *ctx = (program_context *)p_ctx;
+  nvs_handle_t handle;
+  esp_err_t err = nvs_open(NVS_NAMESPACE, NVS_READWRITE, &handle);
+  size_t size = sizeof(version);
+
+  if(err != ESP_OK)
+    return err;
+
+
+  //goto's work here, bite me
+  if((err = nvs_get_blob(handle, NVS_KEY_SW_VER, ctx->software_ver, &size)) != ESP_OK)
+    goto early_exit_err;
+
+  if((err = nvs_get_blob(handle, NVS_KEY_BOARD_VER, ctx->board_ver, &size)) != ESP_OK)
+    goto early_exit_err;
+
+  err = nvs_get_blob(handle, NVS_KEY_BATCH_VER, ctx->batch_num, &size);
+
+ early_exit_err:
+  nvs_close(handle);
+  return err;
+}
+
+
+esp_err_t store_versions(void *p_ctx){
+  program_context *ctx = (program_context *)p_ctx;
+  nvs_handle_t handle;
+  esp_err_t err = nvs_open(NVS_NAMESPACE, NVS_READWRITE, &handle);
+
+  if(err != ESP_OK)
+    return err;
+
+  if((err = nvs_set_blob(handle, NVS_KEY_SW_VER, ctx->software_ver, sizeof(version))) != ESP_OK)
+    goto early_exit_err;
+
+  if((err = nvs_set_blob(handle, NVS_KEY_BOARD_VER, ctx->board_ver, sizeof(version))) != ESP_OK)
+    goto early_exit_err;
+
+  if((err = nvs_set_blob(handle, NVS_KEY_BATCH_VER, ctx->batch_num, sizeof(version))) != ESP_OK )
+    goto early_exit_err;
+  
+  err = nvs_commit(handle);
+
+ early_exit_err:
+  nvs_close(handle);
+  return err;
+
+
+}
 
 esp_err_t load_total_dosed(void *dosed){
   double *dosed_amount = (double *)dosed;

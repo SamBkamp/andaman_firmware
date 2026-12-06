@@ -37,7 +37,7 @@ static const char *error_activelow[] = {"ERROR", "OK"};
 
 //https://github.com/espressif/esp-idf/blob/08e0d30a/components/esp_driver_gpio/include/driver/gpio.h
 void app_main(void){
-  version SOFTWARE_VERSION = {.v = {1,3,3}};
+  version SOFTWARE_VERSION = {.v = {1,3,4}};
   version BOARD_VERSION = {.v = {0,1,2}};
   version BATCH_NUMBER = {.v = {0,0,1}};
   temperature_sensor_handle_t temp_handle = NULL;
@@ -101,6 +101,7 @@ void app_main(void){
   load_or_default(load_hardware_state, store_hardware_state, &ctx.hardware_states, &ctx.hardware_states);
   load_or_default(load_device_name, store_device_name, &ctx.BLE_device_name, &ctx.BLE_device_name);
   load_or_default(load_systime, store_systime, NULL, NULL);
+  load_or_default(load_versions, store_versions, &ctx, &ctx);
 
   print_time(&ctx);
   ESP_LOGI(TAG, "Device name: %s", ctx.BLE_device_name);
@@ -108,6 +109,19 @@ void app_main(void){
   ctx.hardware_states &= ~(PC_PUMP_ACTIVE); //turn off active on restart
   //the pump can't be active but it may have been stored that way if pump lost power while pumping
   sched.last_dose = 0; //so the schedule starts executing from now. Time independant as we might not have a a good time source on each boot
+
+
+
+  ESP_LOGI(TAG, "versions:\nsw: %d.%d.%d\nboard: %d.%d.%d\nbatch: %d.%d.%d",
+           ctx.software_ver->v[0],
+           ctx.software_ver->v[1],
+           ctx.software_ver->v[2],
+           ctx.board_ver->v[0],
+           ctx.board_ver->v[1],
+           ctx.board_ver->v[2],
+           ctx.batch_num->v[0],
+           ctx.batch_num->v[1],
+           ctx.batch_num->v[2]);
 
 
   ble_init(&ctx);
