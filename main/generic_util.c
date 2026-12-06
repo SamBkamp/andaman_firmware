@@ -36,19 +36,19 @@ void note_reset_reason(){
     ESP_LOGI(TAG, "Reset due to software reset");
     break;
   case ESP_RST_TASK_WDT:
-    ESP_LOGI(TAG, "Reset due to panic");
+    ESP_LOGI(TAG, "Reset due to watch dog timer");
     break;
   case ESP_RST_DEEPSLEEP:
-    ESP_LOGI(TAG, "Reset due to panic");
+    ESP_LOGI(TAG, "Reset due to deep sleep wake");
     break;
   case ESP_RST_SDIO:
-    ESP_LOGI(TAG, "Reset due to panic");
+    ESP_LOGI(TAG, "Reset due to SDIO");
     break;
   case ESP_RST_JTAG:
-    ESP_LOGI(TAG, "Reset due to panic");
+    ESP_LOGI(TAG, "Reset due to JTAG");
     break;
   case ESP_RST_EFUSE:
-    ESP_LOGI(TAG, "Reset due to panic");
+    ESP_LOGI(TAG, "Reset due to efuse error");
     break;
   default:
     ESP_LOGI(TAG, "Unknown reset reason");
