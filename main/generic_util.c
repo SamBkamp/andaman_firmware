@@ -18,7 +18,43 @@
 static const char *TAG = "ANDAMAN_DOSER";
 static const char *error_activelow[] = {"ERROR", "OK"};
 
-
+void note_reset_reason(){
+  switch(esp_reset_reason()){
+  case ESP_RST_PANIC:
+    ESP_LOGI(TAG, "Reset due to panic");
+    break;
+  case ESP_RST_BROWNOUT:
+    ESP_LOGI(TAG, "Reset due to brownout");
+    break;
+  case ESP_RST_PWR_GLITCH:
+    ESP_LOGI(TAG, "Reset due to power glitch");
+    break;
+  case ESP_RST_POWERON:
+    ESP_LOGI(TAG, "Reset due to USB command");
+    break;
+  case ESP_RST_INT_WDT:
+    ESP_LOGI(TAG, "Reset due to software reset");
+    break;
+  case ESP_RST_TASK_WDT:
+    ESP_LOGI(TAG, "Reset due to panic");
+    break;
+  case ESP_RST_DEEPSLEEP:
+    ESP_LOGI(TAG, "Reset due to panic");
+    break;
+  case ESP_RST_SDIO:
+    ESP_LOGI(TAG, "Reset due to panic");
+    break;
+  case ESP_RST_JTAG:
+    ESP_LOGI(TAG, "Reset due to panic");
+    break;
+  case ESP_RST_EFUSE:
+    ESP_LOGI(TAG, "Reset due to panic");
+    break;
+  default:
+    ESP_LOGI(TAG, "Unknown reset reason");
+    break;
+  }
+}
 
 void update_sys_time(void){
   esp_sntp_config_t config = ESP_NETIF_SNTP_DEFAULT_CONFIG("pool.ntp.org");
@@ -108,4 +144,16 @@ void init_gpio_pins(){
     .pull_up_en = GPIO_PULLUP_ENABLE
   };
   gpio_config(&input_io_conf);
+}
+
+
+void unrecoverable_error_state(void){
+
+  while(true){
+    gpio_set_level(PIN_LED_ERROR, 1);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    gpio_set_level(PIN_LED_ERROR, 0);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+  }
+
 }

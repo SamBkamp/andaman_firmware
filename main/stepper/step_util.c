@@ -109,7 +109,7 @@ void pump(float ml, program_context *p_ctx){
 
   }
 
-  gpio_set_level(PIN_LOWI_MODE, 0); //turn off lowi mode for discrete dosing
+  //gpio_set_level(PIN_LOWI_MODE, 0); //turn off lowi mode for discrete dosing
   xTaskCreate(deregister_pump, "pump_completed", 2048,
               p_ctx, 5, &p_ctx->pump_step_data->callback_task);
 

@@ -71,6 +71,8 @@ void app_main(void){
   };
 
 
+  note_reset_reason();
+
   init_gpio_pins();
 
   gpio_set_level(PIN_LED_GEN, 1);
@@ -79,6 +81,9 @@ void app_main(void){
   ESP_ERROR_CHECK(temperature_sensor_enable(temp_handle));
 
   esp_err_t nvs_ret = nvs_flash_init();
+  if(nvs_ret != ESP_OK)
+    unrecoverable_error_state();
+
 
   /* if (nvs_ret == ESP_ERR_NVS_NO_FREE_PAGES || nvs_ret == ESP_ERR_NVS_NEW_VERSION_FOUND) */
   /*   ESP_ERROR_CHECK(nvs_flash_erase()); */
@@ -104,7 +109,7 @@ void app_main(void){
   gpio_set_level(PIN_DIR, (ctx.hardware_states & PC_STEP_DIRECTION)>>PC_STEP_DIRECTION_PIN);
   gpio_set_level(PIN_LED_GEN, 0);
   gpio_set_level(PIN_LED_ERROR, gpio_get_level(PIN_FAULTB) ^ 1);
-  gpio_set_level(PIN_LOWI_MODE, 0);
+  gpio_set_level(PIN_LOWI_MODE, 1);
 
 
 
@@ -156,7 +161,7 @@ void app_main(void){
     }
 
 
-    vTaskDelay(pdMS_TO_TICKS(2000));
+     vTaskDelay(pdMS_TO_TICKS(2000));
   }
 
 }
