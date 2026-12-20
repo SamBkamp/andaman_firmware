@@ -115,8 +115,8 @@ int timed_dosing_write(struct ble_gatt_access_ctxt *ctx, void *args){
     ESP_LOGI("ADN_BLE", "as stored: %f", ((float)amount_mult/100));
   }
 
-  ESP_ERROR_CHECK(store_sched(p_ctx->schedule));
   p_ctx->schedule->mode = TIME;
+  ESP_ERROR_CHECK(store_sched(p_ctx->schedule));
   return 0;
 }
 
